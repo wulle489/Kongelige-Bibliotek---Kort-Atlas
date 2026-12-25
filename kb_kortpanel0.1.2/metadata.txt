@@ -1,0 +1,17 @@
+[general]
+name=Kongelige Bibliotek - Kort & Atlas
+description=Geographic browser for the Royal Danish Library's map collections / Geografisk indgang til KB's kortsamling. https://www.kb.dk/find-materiale/samlinger/kortsamlingen
+version=0.1.2
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+author=Morten Wulff Ingvorsen
+email=wulle489@gmail.com
+repository=https://github.com/wulle489/Kongelige-Bibliotek---Kort-Atlas
+tracker=https://github.com/wulle489/Kongelige-Bibliotek---Kort-Atlas
+homepage=https://github.com/wulle489/Kongelige-Bibliotek---Kort-Atlas
+about=A geographic browser for historical maps from the Royal Danish Library. Uafhængigt QGIS-plugin, ikke udgivet af Det Kgl. Bibliotek. 
+category=Web
+tags=historie,history,Danmark,Denmark,historiske kort,historic maps,atlas,kongelige bibliotek
+experimental=False
+deprecated=False
+icon=icon.png

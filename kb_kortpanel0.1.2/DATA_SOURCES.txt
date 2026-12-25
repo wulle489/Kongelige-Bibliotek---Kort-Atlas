@@ -1,0 +1,14 @@
+Datakilder / kreditering
+
+Det Kgl. Bibliotek – Digitale samlinger, Kort & Atlas:
+https://digitalesamlinger.kb.dk/
+Katalogmetadata og billedhenvisninger.
+
+Klimadatastyrelsen – Danske Stednavne og øvrige frie geografiske data:
+CC BY 4.0, https://datafordeler.dk/vejledning/brugervilkaar/kds-geografiske-data/
+
+GeoNames – CC BY, https://www.geonames.org/
+
+Geografiske referencer er bearbejdede og redaktionelt kvalificerede. Fejl og mangler tilskrives udgiveren og ikke nødvendigvis Det Kongelige Bibliotek.
+
+Selvstændigt, uofficielt plugin. Ingen kortbilleder distribueres i dette plugin.
