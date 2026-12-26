@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kongelige Bibliotek - Kort &amp; Atlas</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="icon.png" alt="" width="42" height="42">
+      <div><h1>Kongelige Bibliotek <span>– Kort &amp; Atlas</span></h1><p>Geografisk indgang til de digitale kortsamlinger</p></div>
+    </div>
+    <div class="header-actions">
+      <button id="credits-button" class="button secondary" type="button">Datakilder</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="map-region" aria-label="Kort med geografiske referencer">
+      <div id="map"></div>
+      <div class="map-scale" id="map-scale">Målestok —</div>
+      <div id="map-error" class="map-error" hidden>Baggrundskortet kunne ikke indlæses. Kontrollér internetforbindelsen og adgangen til OpenStreetMap.</div>
+    </section>
+    <aside class="panel" aria-label="Kortresultater">
+      <div class="panel-head">
+        <div class="search-wrap"><span aria-hidden="true" class="search-symbol">⌕</span>
+          <input id="search" type="search" placeholder="Søg kort, sted eller ophav…" aria-label="Søg kort, sted eller ophav" autocomplete="off">
+        </div>
+        <div class="filter-row">
+          <span id="count" aria-live="polite">Indlæser katalog…</span>
+          <label class="sr-only" for="sort">Sortér resultater</label>
+          <select id="sort">
+            <option value="relevance">Relevans</option>
+            <option value="date-asc">Dato · ældste først</option>
+            <option value="date-desc">Dato · nyeste først</option>
+            <option value="title-asc">Titel · A–Å</option>
+            <option value="title-desc">Titel · Å–A</option>
+            <option value="scale-asc">Målestok · detaljerede</option>
+            <option value="scale-desc">Målestok · oversigtskort</option>
+          </select>
+        </div>
+        <div id="catalog-status" class="catalog-status" hidden></div>
+        <button id="clear-marker" class="selection-clear" hidden type="button">Vis alle resultater <span aria-hidden="true">×</span></button>
+      </div>
+      <div id="result-scroll" class="result-scroll">
+        <div id="results" class="results" aria-label="Kortliste"></div>
+        <div id="empty" class="empty" hidden><strong>Ingen kort fundet</strong><p>Prøv at flytte kortet, ændre zoom eller søgeteksten.</p></div>
+        <button id="more" class="button more" type="button" hidden>Vis flere</button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="credits-dialog">
+    <form method="dialog" class="dialog-head"><h2>Datakilder</h2><button class="close" value="cancel" aria-label="Luk">×</button></form>
+    <ul class="credits">
+      <li><a href="https://digitalesamlinger.kb.dk/" target="_blank" rel="noopener">Det Kgl. Bibliotek, Digitale samlinger</a> – katalogmetadata og billedhenvisninger.</li>
+      <li><a href="https://datafordeler.dk/vejledning/brugervilkaar/kds-geografiske-data/" target="_blank" rel="noopener">Klimadatastyrelsen, Danske Stednavne</a> – CC BY 4.0.</li>
+      <li><a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> – CC BY.</li>
+      <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> – baggrundskort. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Meld en kortfejl</a>.</li>
+    </ul>
+    <p>Geografiske referencer er bearbejdede navigationspunkter, ikke kortenes dokumenterede afgrænsninger. Uafhængig prototype, ikke officiel udgivelse fra Det Kgl. Bibliotek.</p>
+  </dialog>
+  <dialog id="rights-dialog">
+    <form method="dialog" class="dialog-head"><h2>Ophavsret</h2><button class="close" value="cancel" aria-label="Luk">×</button></form>
+    <p>KB's oplysninger om ophavsret:</p><p id="rights-text" class="rights-text"></p>
+    <p>Vil du åbne billedet i fuld opløsning?</p>
+    <div class="dialog-actions">
+      <form method="dialog"><button class="button secondary" value="cancel">Annuller</button></form>
+      <a id="rights-link" class="button" target="_blank" rel="noopener noreferrer">Fortsæt</a>
+    </div>
+  </dialog>
+</body>
+</html>
